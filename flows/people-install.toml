@@ -1,0 +1,72 @@
+# DRAFT: general set `general`, flow `people-install`: install the people package closure, open the module, create the persons and mirror them into the identity service (Kanidm).
+# Written with the help of Claude (Anthropic). AI-written draft; it names words that mostly do not exist yet, so the notation reader may refuse it (unknown word, undeclared module version).
+# Rules: the file holds no actor, no permit and no gate; every step runs as the actor of the run, through the door. Versions come from the `requires` of the set; a version written below as 0.0.0 is a PLACEHOLDER for a word that is not declared (version unknown), not a real pin.
+# Cards: see CHECKLIST.md of this repo (one card per undeclared word, with the flow step number).
+[workflow]
+name = "people-install"
+profile = "data"
+
+# Step 1. DRAFT: word not declared. Card: word packages.fetch of module packages does not exist yet (the module declares package.install, package.update, package.open, package.uninstall, job.cancel).
+# Fetches the six offers of the closure into a private folder and checks sha256 and signature. Run it once per offer.
+[[step]]
+id = "fetch-packages"
+call = "packages.fetch:0.0.0@packages"
+
+# Step 2. DRAFT: word not declared. Card: word packages.install-closure of module packages does not exist yet (needs the closure transaction PK-10e; freesynergy-filesystem is not an offer yet).
+# One transaction of exactly the fetched local files, repositories disabled.
+[[step]]
+id = "install-closure"
+call = "packages.install-closure:0.0.0@packages"
+
+# Step 3. DRAFT: word not declared. Card: word starter.open of module starter does not exist yet.
+# The released starter opens the module people once (one recorded run).
+[[step]]
+id = "open-module"
+call = "starter.open:0.0.0@starter"
+
+# Step 4a. Human-only word, CONFIRMED variant only: the flow asks the person; the ask text is the text of the word's own declaration, so the file gives none (a text here would be refused).
+# The word me.create IS declared (module person, contract 0.0.5, human_only = true); the version below is the contract version of that declaration.
+# DRAFT: the shape of the confirm step (operator confirm without text) is not checked against the loader.
+[[step]]
+id = "confirm-me"
+call = "confirm:0.0.1@operator"
+
+[[step]]
+id = "create-me"
+call = "me.create:0.0.5@person"
+
+# Step 4b. DRAFT: word not declared. Card: word person.create (recipe name people.person.create) of module person does not exist yet; the nearest declared word is person.profile.create, and a profile is never a person.
+# Creates the sample persons of the module (its samples.toml).
+[[step]]
+id = "create-persons"
+call = "person.create:0.0.0@person"
+
+# Step 5. DRAFT: word not declared. Card: word kanidm.fetch-release of module kanidm does not exist yet (fs-connection-kanidm declares no words; it is a library with an example).
+# Fetches the signed mirror release with its signature and sums and checks the published key.
+[[step]]
+id = "fetch-kanidm"
+call = "kanidm.fetch-release:0.0.0@kanidm"
+
+# Step 6. DRAFT: word not declared. Card: word kanidm.render-config of module kanidm does not exist yet.
+# Renders the server config and the service config from the vault values.
+[[step]]
+id = "render-config"
+call = "kanidm.render-config:0.0.0@kanidm"
+
+# Step 7. DRAFT: word not declared. Card: word kanidm.start of module kanidm does not exist yet.
+# Starts the service with its own pid file, waits for its status in a bounded loop, then sets up the service account with the checked rights.
+[[step]]
+id = "start-kanidm"
+call = "kanidm.start:0.0.0@kanidm"
+
+# Step 8. DRAFT: word not declared. Card: word kanidm.mirror-person of module kanidm does not exist yet.
+# Per person: creates the account (identity kept one to one), mirrors the groups, reads back; a hand change heals.
+[[step]]
+id = "mirror-persons"
+call = "kanidm.mirror-person:0.0.0@kanidm"
+
+# Step 9. DRAFT: word not declared. Card: word kanidm.record of module kanidm does not exist yet.
+# Records the run (versions, digests, status of each step, the rights table, the identities); cleanup kills only the own pid.
+[[step]]
+id = "record-run"
+call = "kanidm.record:0.0.0@kanidm"
