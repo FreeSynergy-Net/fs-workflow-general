@@ -15,7 +15,7 @@ Data package: GENERAL workflow sets that belong to no single module, for example
 ## Package
 
 - **Set:** `general`, folder `flows/`, listed in `packaging/sets.list`; it requires `fs-module-workflow`. Version = tag of this repo.
-- **Licence:** `Apache-2.0` (`LICENSE`).
+- **Licence:** `MIT OR Apache-2.0` (`LICENSE-MIT`, `LICENSE-APACHE`), like every repository of ours.
 - **Model:** the layout follows `fs-workflow-flows`, which holds the flows of the tool repo.
 
 Written with the help of Claude (Anthropic).

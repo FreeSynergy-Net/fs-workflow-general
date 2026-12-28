@@ -8,4 +8,3 @@ Open lines end in their class: REAL (doable now), WAITS and the owner, DECISION,
 - [ ] Decision shared with fs-workflow-flows: own check workflow or a set-repo mode in the shared check (the own check runs today) · DECISION
 - [ ] Identity job is a copy of the shared job and must become the shared caller · WAITS tool (shared caller)
 - [ ] Windows: same tool gaps as fs-workflow-flows (no MSI from `package set`, no data mode for set repos in `_windows-check.yml`); the release caller keeps `windows-targets: x86_64` and the first tag run may fail on the Windows leg · WAITS tool
-- [ ] Licence: only `LICENSE` (Apache-2.0) exists; the model has MIT and Apache files · DECISION
