@@ -113,7 +113,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f LICENSE-APACHE && test -f LICENSE-MIT && test -d flows && grep -q '^workflows|flows|' packaging/sets.list
-      - name: no flow files and no code in this repo yet except flows/ and docs (data repo: zero code)
+      - name: no flow files and no code in this repo yet except flows/ and docs (a data repo has zero code)
         run: |
           set -euo pipefail
           bad=$(git ls-files | grep -E '\.(rs|py|js|ts)$|(^|/)Cargo\.toml$' || true)
