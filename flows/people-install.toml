@@ -26,10 +26,10 @@ call = "starter.open:0.0.0@starter"
 
 # Step 4a. Human-only word, CONFIRMED variant only: the flow asks the person; the ask text is the text of the word's own declaration, so the file gives none (a text here would be refused).
 # The word me.create IS declared (module person, contract 0.0.5, human_only = true); the version below is the contract version of that declaration.
-# DRAFT: the shape of the confirm step (operator confirm without text) is not checked against the loader.
+# DRAFT: the confirm step takes the runner kit form `confirm:1.0.0@<answer namespace>`; the real answer namespace is not declared yet (card); not checked against the loader.
 [[step]]
 id = "confirm-me"
-call = "confirm:0.0.1@operator"
+call = "confirm:1.0.0@operator"
 
 [[step]]
 id = "create-me"
