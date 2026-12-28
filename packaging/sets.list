@@ -1,0 +1,3 @@
+# One line per package (`fs-blueprint package set`): KIND|FOLDER|SPDX|LICENCE-FILE[,...]|REQUIRES[,...]
+# The set `general` lives in the folder `flows/` of this repo (flow files committed here; none yet, only .gitkeep).
+workflows|flows|Apache-2.0|LICENSE|fs-module-workflow

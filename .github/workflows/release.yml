@@ -1,0 +1,23 @@
+# Release of the data package fs-workflow-general on a version tag: ONE noarch RPM from packaging/sets.list (kind workflows of `fs-blueprint package set`), version = tag.
+# The pin is fs-tool-release main 7c8d7706 (landed 19.12.; contains the set kind `workflows` and the optional packaging/stage.sh step a6600181). Same rev as the other callers of this repo.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  attestations: write
+  packages: write
+jobs:
+  release:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@7c8d7706bd8bc5cdbc2d47cfa91c2b1fb4bf8153
+    with:
+      kind: data
+      name: fs-workflow-general
+      binaries: ""
+      macos: false
+      windows-targets: "x86_64"   # Windows stays on: fs-module-workflow ships a Windows MSI, so its Windows users need the flows too (tool gap: see CHECKLIST)
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
