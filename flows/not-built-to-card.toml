@@ -1,66 +1,17 @@
-# DRAFT: general set `general`, flow `not-built-to-card`: turn the grouped `notice.not-built` log rows into one `feature-request` card per feature key, name the owner repo, generate its CHECKLIST line, mirror one GitHub issue only if the data-leaving setting allows, and close the card when a release serves the feature.
-# Written with the help of Claude (Anthropic). AI-written draft; every word below is undeclared today, so the notation reader may refuse it (unknown word, undeclared module version). Paper: the cut not-built-notice, section 2.5 and the guards of section 2.7.
-# Rules: the file holds no actor, no permit and no gate; every step runs as the actor of the run, through the door. Versions: 0.0.0 is a PLACEHOLDER for a word that is not declared (version unknown), not a real pin. Cards: see CHECKLIST.md of this repo (one card per undeclared word, with the flow step number).
-# Actor: this flow runs as the module's machine actor (a run kind that extends Actor) and must NEVER be startable by an AI seat. The bits `human_only` / `ai_forbidden` belong to the words the flow calls, not to this file (a card says which words carry them); the file gives none.
-# Start: on a schedule and when a new grouped row appears. The start kinds are not part of the notation read so far (card). Each step below runs once per feature key (the key is the pair kind + name of the row).
-# Data: the rows hold no person data (hit count only). Nothing leaves the machine unless the data-leaving setting allows it (step 6a); the local card is made in every case.
+# DRAFT: general set `general`, flow `not-built-to-card`: record one grouped `notice.not-built` log row as a hit on the `feature-request` card of its feature key. A straight line of ONE step.
+# Written with the help of Claude (Anthropic). AI-written draft; the word below is undeclared today, so the notation reader may refuse it (unknown word, undeclared module version). Paper: the cut not-built-notice, section 2.5 and the guards of section 2.7.
+# Rules: the file holds no actor, no permit, no gate, no condition, no loop and no start syntax; the step runs as the machine actor of the run (the run actor `workflow-run`), through the door. Version 0.0.0 is a PLACEHOLDER for a word that is not declared (version unknown), not a real pin. Cards: see CHECKLIST.md of this repo.
+# Kind and word: the kind `feature-request` belongs to the module tasks. The machine actor gets no generic word; it gets exactly two native words of that kind, whose audience is exactly the run actor `workflow-run`: `feature-request.record-hit` (this file) and `feature-request.close` (flows/not-built-close.toml).
+# Start: the trigger side (a schedule, or the log's event of a new grouped row) starts ONE run per grouped row, with the row values as the inputs of the run: kind, name, program, version, count. The key of the card is the pair kind + name. The flow has no loop, no start kind and no read of its own.
+# Moved out of the flow (cards in CHECKLIST, to be decided with the owners of tasks, log and catalog): the flood guard (released name in the catalog, ceiling of cards per program and day), the owner decision (provider of the name, inbox card of the strategy for an unknown one) and the data-leaving check belong to the native word or to the trigger side; find-or-create is inside `record-hit`.
+# Never startable by an AI seat: the bits `human_only` / `ai_forbidden` belong to the words the flow calls, not to this file (a card).
+# Ends here: the CHECKLIST line of the owner repo and the GitHub issue are GitHub writes through the ONE central counted workflow (fs-tool-release); until that owner offers its word the flow ends at `record-hit` (a card).
 [workflow]
 name = "not-built-to-card"
 profile = "data"
 
-# Step 1. DRAFT: word not declared. Card: word log.read-grouped of module log does not exist yet (fs-module-log has no code and no commands sheet; until it exists the host keeps the rows in its own store).
-# Reads the rows with text `notice.not-built`, grouped by feature key; the repeat count of a row is the hit count. Each row carries program and version.
+# Step 1. DRAFT: word not declared. Card: word feature-request.record-hit of module tasks does not exist yet; the kind `feature-request` does not exist either.
+# Inputs, from the input of the run: kind, name, program, version, count. Finds or creates the card by the key (kind + name), sets priority high, raises the hits and touches nothing else. Old-version hits count on the card and never reopen a closed one.
 [[step]]
-id = "read-rows"
-call = "log.read-grouped:0.0.0@log"
-
-# Step 2a. DRAFT: word not declared. Card: word catalog.name-released of module catalog does not exist yet (flood guard: the name must stand in a RELEASED description or sheet of the catalog; a name from an unreleased or local description makes no card).
-[[step]]
-id = "check-released"
-call = "catalog.name-released:0.0.0@catalog"
-
-# Step 2b. DRAFT: word not declared. Card: word feature-request.within-ceiling of module task does not exist yet (flood guard: the compiled ceiling of cards per program and day; the kind `feature-request` does not exist either).
-[[step]]
-id = "check-ceiling"
-call = "feature-request.within-ceiling:0.0.0@task"
-
-# Step 3. DRAFT: word not declared. Card: word feature-request.find-or-create of module task does not exist yet. The module task declares the kind `tasks` with the words create, update, delete, all human_only (a machine actor cannot call them) and has no kind `feature-request`, no unique `feature` field and no `hits` field.
-# Finds the card by its feature key or creates it once (one card per key, never by text): priority high, `hits` = the repeat count. Old-version hits count on the card and never reopen a closed one.
-[[step]]
-id = "find-or-create-card"
-call = "feature-request.find-or-create:0.0.0@task"
-
-# Step 4a. DRAFT: word not declared. Card: word catalog.provider-of of module catalog does not exist yet.
-# The owner repo of the card is the provider of the name in the catalog (the repo that declares the word, form, block or kind).
-[[step]]
-id = "find-owner"
-call = "catalog.provider-of:0.0.0@catalog"
-
-# Step 4b. DRAFT: word not declared. Card: word feature-request.set-owner of module task does not exist yet; an unknown owner sets the card to the inbox card of the strategy. How a step takes this branch (a condition) is not part of the notation read so far.
-[[step]]
-id = "set-owner"
-call = "feature-request.set-owner:0.0.0@task"
-
-# Step 5. DRAFT: word not declared. Card: word checklist.generate-line of an undecided module does not exist yet (which module writes a CHECKLIST line into a repo is open).
-# Generates the CHECKLIST line of the owner repo from the card: one line per feature key, with the key and the hit count. The card is the truth, the line is a view.
-[[step]]
-id = "generate-checklist-line"
-call = "checklist.generate-line:0.0.0@checklist"
-
-# Step 6a. DRAFT: word not declared. Card: word settings.data-leaving-allowed of an undecided module does not exist yet (the person or admin answers once at first start: yes, no, later; default without an answer: nothing leaves).
-# Step 6b only runs when this answer is yes; how a step is made conditional is not part of the notation read so far.
-[[step]]
-id = "check-data-leaving"
-call = "settings.data-leaving-allowed:0.0.0@settings"
-
-# Step 6b. DRAFT: word not declared. Card: the central counted GitHub workflow has no module and no word that this flow could call (not found in the repos).
-# Mirrors ONE issue per feature key only through that workflow: label `not-built`, title = the shared text with the key; the hit count in the issue is updated at most once a day. The card is the truth, the issue a mirror.
-[[step]]
-id = "mirror-issue"
-call = "github.mirror-issue:0.0.0@github"
-
-# Step 7. DRAFT: word not declared. Card: word feature-request.close-served of module task does not exist yet.
-# Closes the card when a release of the provider serves the feature. Later hits from installations older than that release count on the closed card and never reopen it.
-[[step]]
-id = "close-served"
-call = "feature-request.close-served:0.0.0@task"
+id = "record-hit"
+call = "feature-request.record-hit:0.0.0@task"

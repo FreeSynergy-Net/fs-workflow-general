@@ -1,0 +1,13 @@
+# DRAFT: general set `general`, flow `not-built-close`: close the `feature-request` card of a feature key when a release serves the feature. A straight line of ONE step.
+# Written with the help of Claude (Anthropic). AI-written draft; the word below is undeclared today, so the notation reader may refuse it. Paper: the cut not-built-notice, section 2.5.
+# Rules: as in flows/not-built-to-card.toml: no actor, no permit, no gate, no condition, no loop, no start syntax; the step runs as the run actor `workflow-run`. Version 0.0.0 is a PLACEHOLDER, not a real pin. Never startable by an AI seat: the bits belong to the called word (a card).
+# Start: the trigger side starts one run when a release serves the feature, with the inputs key and release.
+[workflow]
+name = "not-built-close"
+profile = "data"
+
+# Step 1. DRAFT: word not declared. Card: word feature-request.close of module tasks does not exist yet.
+# Inputs, from the input of the run: key, release. Closes the card of the key and names the release. Later hits from installations older than that release count on the closed card and never reopen it.
+[[step]]
+id = "close"
+call = "feature-request.close:0.0.0@task"
