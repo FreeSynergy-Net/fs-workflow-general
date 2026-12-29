@@ -8,12 +8,22 @@ profile = "data"
 
 # Step 1. DRAFT: word not declared. Card: word packages.fetch of module packages does not exist yet (the module declares package.install, package.update, package.open, package.uninstall, job.cancel).
 # Fetches the six offers of the closure into a private folder and checks sha256 and signature. Run it once per offer.
+# Confirmed variant: installing software is a person's act, so the flow asks the person first (the runner kit's confirm step; the ask text is the text of the word's own declaration, so the file gives none). DRAFT: the answer namespace is not declared yet (card).
+[[step]]
+id = "confirm-fetch"
+call = "confirm:1.0.0@operator"
+
 [[step]]
 id = "fetch-packages"
 call = "packages.fetch:0.0.0@packages"
 
 # Step 2. DRAFT: word not declared. Card: word packages.install-closure of module packages does not exist yet (needs the closure transaction PK-10e; freesynergy-filesystem is not an offer yet).
 # One transaction of exactly the fetched local files, repositories disabled.
+# Confirmed variant: installing software is a person's act, so the flow asks the person first (the runner kit's confirm step; the ask text is the text of the word's own declaration, so the file gives none). DRAFT: the answer namespace is not declared yet (card).
+[[step]]
+id = "confirm-install"
+call = "confirm:1.0.0@operator"
+
 [[step]]
 id = "install-closure"
 call = "packages.install-closure:0.0.0@packages"
