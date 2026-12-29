@@ -11,3 +11,4 @@ profile = "data"
 [[step]]
 id = "close"
 call = "feature-request.close:0.0.0@task"
+with = { key = "${ .input.key }", release = "${ .input.release }" }

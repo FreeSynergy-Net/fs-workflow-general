@@ -11,7 +11,8 @@ name = "not-built-to-card"
 profile = "data"
 
 # Step 1. DRAFT: word not declared. Card: word feature-request.record-hit of module tasks does not exist yet; the kind `feature-request` does not exist either.
-# Inputs, from the input of the run: kind, name, program, version, count. Finds or creates the card by the key (kind + name), sets priority high, raises the hits and touches nothing else. Old-version hits count on the card and never reopen a closed one.
+# Inputs, read from the input of the run by `${ .input.<name> }` (the context reference of the notation): kind, name, program, version, count. Finds or creates the card by the key (kind + name), sets priority high, raises the hits and touches nothing else. Old-version hits count on the card and never reopen a closed one.
 [[step]]
 id = "record-hit"
 call = "feature-request.record-hit:0.0.0@task"
+with = { kind = "${ .input.kind }", name = "${ .input.name }", program = "${ .input.program }", version = "${ .input.version }", count = "${ .input.count }" }
