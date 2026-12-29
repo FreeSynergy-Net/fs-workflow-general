@@ -1,4 +1,4 @@
-# DRAFT: general set `general`, flow `people-install`: install the people package closure, open the module, create the persons and mirror them into the identity service (Kanidm).
+# DRAFT: general set `general`, flow `people-install` (variant confirmed): install the people package closure, open the module and create the persons. The identity mirror is the second flow `people-identity-mirror`.
 # Written with the help of Claude (Anthropic). AI-written draft; it names words that mostly do not exist yet, so the notation reader may refuse it (unknown word, undeclared module version).
 # Rules: the file holds no actor, no permit and no gate; every step runs as the actor of the run, through the door. Versions come from the `requires` of the set; a version written below as 0.0.0 is a PLACEHOLDER for a word that is not declared (version unknown), not a real pin.
 # Cards: see CHECKLIST.md of this repo (one card per undeclared word, with the flow step number).
@@ -40,33 +40,3 @@ call = "me.create:0.0.5@person"
 [[step]]
 id = "create-persons"
 call = "person.create:0.0.0@person"
-
-# Step 5. DRAFT: word not declared. Card: word kanidm.fetch-release of module kanidm does not exist yet (fs-connection-kanidm declares no words; it is a library with an example).
-# Fetches the signed mirror release with its signature and sums and checks the published key.
-[[step]]
-id = "fetch-kanidm"
-call = "kanidm.fetch-release:0.0.0@kanidm"
-
-# Step 6. DRAFT: word not declared. Card: word kanidm.render-config of module kanidm does not exist yet.
-# Renders the server config and the service config from the vault values.
-[[step]]
-id = "render-config"
-call = "kanidm.render-config:0.0.0@kanidm"
-
-# Step 7. DRAFT: word not declared. Card: word kanidm.start of module kanidm does not exist yet.
-# Starts the service with its own pid file, waits for its status in a bounded loop, then sets up the service account with the checked rights.
-[[step]]
-id = "start-kanidm"
-call = "kanidm.start:0.0.0@kanidm"
-
-# Step 8. DRAFT: word not declared. Card: word kanidm.mirror-person of module kanidm does not exist yet.
-# Per person: creates the account (identity kept one to one), mirrors the groups, reads back; a hand change heals.
-[[step]]
-id = "mirror-persons"
-call = "kanidm.mirror-person:0.0.0@kanidm"
-
-# Step 9. DRAFT: word not declared. Card: word kanidm.record of module kanidm does not exist yet.
-# Records the run (versions, digests, status of each step, the rights table, the identities); cleanup kills only the own pid.
-[[step]]
-id = "record-run"
-call = "kanidm.record:0.0.0@kanidm"

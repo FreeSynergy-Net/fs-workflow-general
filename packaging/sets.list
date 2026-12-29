@@ -1,4 +1,4 @@
 # One line per package (`fs-blueprint package set`): KIND|FOLDER|SPDX|LICENCE-FILE[,...]|REQUIRES[,...]
-# The set `general` lives in the folder `flows/` of this repo (flow files committed here: people-install, a draft).
+# The set `general` lives in the folder `flows/` of this repo (flow files committed here: people-install and people-identity-mirror, drafts).
 # REQUIRES names the repos of the modules the flows call: fs-module-workflow (the set itself), fs-module-packages, fs-kernel-starter (word starter.open), fs-module-person, fs-connection-kanidm (words kanidm.*). Whether the starter and the connection are the right `requires` entries for their words is open (CHECKLIST).
 workflows|flows|MIT OR Apache-2.0|LICENSE-APACHE,LICENSE-MIT|fs-module-workflow,fs-module-packages,fs-kernel-starter,fs-module-person,fs-connection-kanidm

@@ -2,6 +2,7 @@
 
 Open lines end in their class: REAL (doable now), WAITS and the owner, DECISION, LATER.
 
+- [x] The draft is two flows since 29.12.: `people-install` (steps 1 to 4b: closure, open, me, persons) and `people-identity-mirror` (steps 5 to 9: kanidm); the step numbers in the cards below keep the old numbering.
 - [x] First set `people-install` (installing people with the identity service) as a DRAFT file `flows/people-install.toml`, nine recipe steps in the recipe order (28.12.). It is NOT claimed to load: the notation reader may refuse it (words that are not declared, placeholder version 0.0.0). Not yet read by the reader.
 - [ ] Run the file through the notation reader (`read_short`) and the load check against the declarations; record the refusals here · REAL
 - [ ] Flow step 1: word `packages.fetch` of module packages does not exist yet: flow step 1 waits (the module declares package.install, package.update, package.open, package.uninstall, job.cancel only) · WAITS module packages

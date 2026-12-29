@@ -1,0 +1,37 @@
+# DRAFT: general set `general`, flow `people-identity-mirror`: fetch and start the identity service (Kanidm) and mirror the persons of the module `person` into it, one to one.
+# Written with the help of Claude (Anthropic). AI-written draft; every word below is undeclared today (the connection of kanidm is a library with an example, no module sheet).
+# Rules: the file holds no actor, no permit and no gate; every step runs as the actor of the run, through the door. A version written as 0.0.0 is a PLACEHOLDER, not a pin.
+# Cards: see CHECKLIST.md of this repo (one card per undeclared word, with the flow step number). Runs after `people-install` (the persons exist).
+[workflow]
+name = "people-identity-mirror"
+profile = "data"
+
+# Step 5. DRAFT: word not declared. Card: word kanidm.fetch-release of module kanidm does not exist yet (fs-connection-kanidm declares no words; it is a library with an example).
+# Fetches the signed mirror release with its signature and sums and checks the published key.
+[[step]]
+id = "fetch-kanidm"
+call = "kanidm.fetch-release:0.0.0@kanidm"
+
+# Step 6. DRAFT: word not declared. Card: word kanidm.render-config of module kanidm does not exist yet.
+# Renders the server config and the service config from the vault values.
+[[step]]
+id = "render-config"
+call = "kanidm.render-config:0.0.0@kanidm"
+
+# Step 7. DRAFT: word not declared. Card: word kanidm.start of module kanidm does not exist yet.
+# Starts the service with its own pid file, waits for its status in a bounded loop, then sets up the service account with the checked rights.
+[[step]]
+id = "start-kanidm"
+call = "kanidm.start:0.0.0@kanidm"
+
+# Step 8. DRAFT: word not declared. Card: word kanidm.mirror-person of module kanidm does not exist yet.
+# Per person: creates the account (identity kept one to one), mirrors the groups, reads back; a hand change heals.
+[[step]]
+id = "mirror-persons"
+call = "kanidm.mirror-person:0.0.0@kanidm"
+
+# Step 9. DRAFT: word not declared. Card: word kanidm.record of module kanidm does not exist yet.
+# Records the run (versions, digests, status of each step, the rights table, the identities); cleanup kills only the own pid.
+[[step]]
+id = "record-run"
+call = "kanidm.record:0.0.0@kanidm"
